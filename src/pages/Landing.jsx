@@ -123,7 +123,7 @@ const Landing = () => {
             <div className="list-deities grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
               <div className="card deity-1 lg:flex-1 min-w-0">
-                <div className='relative overflow-hidden w-full h-[320px] sm:h-[400px] mb-4 group'>
+                <div className='relative overflow-hidden w-full h-[320px] sm:h-[400px] mb-4 group rounded-sm'>
                   <img src={G} alt="ganesh" className='class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"' />
                   <div className='absolute top-0 w-full h-[320px] sm:h-[400px] hover:bg-black hover:opacity-40 transitiona-all duration-500'></div>
                 </div>
@@ -134,8 +134,8 @@ const Landing = () => {
               </div>
 
 
-              <div className="card deity-1 lg:flex-1 min-w-0 transform lg:translate-y-10">
-                <div className='relative overflow-hidden w-full h-[320px] sm:h-[400px] mb-4 group'>
+              <div className="card deity-1 lg:flex-1 min-w-0 transform ">
+                <div className='relative overflow-hidden w-full h-[320px] sm:h-[400px] mb-4 group rounded-sm'>
                   <img src={S} alt="ganesh" className='class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"' />
                   <div className='absolute top-0 w-full h-[320px] sm:h-[400px] hover:bg-black hover:opacity-40 transitiona-all duration-500'></div>
                 </div>
@@ -146,7 +146,7 @@ const Landing = () => {
               </div>
 
               <div className="card deity-1 lg:flex-1 min-w-0">
-                <div className='relative overflow-hidden w-full h-[320px] sm:h-[400px] mb-4 group'>
+                <div className='relative overflow-hidden w-full h-[320px] sm:h-[400px] mb-4 group rounded-sm'>
                   <img src={R} alt="ganesh" className='class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"' />
                   <div className='absolute top-0 w-full h-[320px] sm:h-[400px] hover:bg-black hover:opacity-40 transitiona-all duration-500'></div>
                 </div>
@@ -158,7 +158,7 @@ const Landing = () => {
 
               {viewstate && <>
                 <div className="card deity-1 lg:flex-1 min-w-0">
-                  <div className='relative overflow-hidden w-full h-[320px] sm:h-[400px] mb-4 group'>
+                  <div className='relative overflow-hidden w-full h-[320px] sm:h-[400px] mb-4 group rounded-sm'>
                     <img src={K} alt="ganesh" className='class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"' />
                     <div className='absolute top-0 w-full h-[320px] sm:h-[400px] hover:bg-black hover:opacity-40 transitiona-all duration-500'></div>
                   </div>
@@ -168,8 +168,8 @@ const Landing = () => {
                   </div>
                 </div>
 
-                <div className="card deity-1 lg:flex-1 min-w-0 lg:transform translate-y-10">
-                  <div className='relative overflow-hidden w-full h-[320px] sm:h-[400px] mb-4 group'>
+                <div className="card deity-1 lg:flex-1 min-w-0 ">
+                  <div className='relative overflow-hidden w-full h-[320px] sm:h-[400px] mb-4 group rounded-sm'>
                     <img src={H} alt="ganesh" className='class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"' />
                     <div className='absolute top-0 w-full h-[320px] sm:h-[400px] hover:bg-black hover:opacity-40 transitiona-all duration-500'></div>
                   </div>

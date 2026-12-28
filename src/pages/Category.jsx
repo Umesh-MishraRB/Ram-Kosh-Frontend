@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useParams } from 'react-router'
 import { useNavigate } from 'react-router'
 import Navbar from '../components/Navbar'
@@ -14,6 +14,11 @@ const Category = () => {
   const navigate = useNavigate()
   const urlcontent = useParams()
   const [nexthamtoggle, setnexthamtoggle] = useState(false)
+  
+useEffect(() => {
+  window.scrollTo(0, 0);
+}, []);
+
 
   const handlenextham = () => {
     setnexthamtoggle(!nexthamtoggle)
@@ -25,6 +30,7 @@ const Category = () => {
         navigate(`/category/${urlcontent.cat_name}/${type}`)
 
   }
+  
   
   
 

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import Navbar from '../components/Navbar'
 import Slider from "../components/Slider"
 import arrow from "../assets/up-right-arrow.png"
@@ -7,7 +7,8 @@ import Notes from "../assets/notes.svg"
 import Library from "../assets/library.svg"
 import Calendar from "../assets/calendar.svg"
 import Footer from "../components/Footer.jsx"
-
+// import { ToastContainer, toast } from 'react-toastify';
+// import { AuthContext } from '../contexts/AuthContext.jsx'
 import { useNavigate } from 'react-router'
 import { useState } from 'react'
 import { useEffect } from 'react'
@@ -15,11 +16,12 @@ const Home = () => {
   const [category, setCategory] = useState([])
   const navigate = useNavigate()
   const handlebrowse = (cat) => {
-    console.log(cat)
+   
     navigate(`/category/${cat}/video`)
   }
- 
- useEffect(() => {
+  // const data = useContext(AuthContext)
+
+  useEffect(() => {
     const loadCategory = async () => {
       try {
         const res = await fetch("http://localhost:3000/api/category")
@@ -27,7 +29,11 @@ const Home = () => {
           throw new Error(`HTTP error: ${res.status}`)
         }
         const data = await res.json()
+
         setCategory(data)
+
+        // toast.success("The Categories are fetched")
+
       } catch (error) {
         console.error("Failed to load categories:", error.message)
       }
@@ -44,27 +50,28 @@ const Home = () => {
       {/* Let's Design the scroll play */}
       <Slider />
       <section>
+           {/* <ToastContainer position="top-right" autoClose={3000} /> */}
         <div className="category-cards mt-7 mx-4 sm:mx-10 sm:grid sm:grid-cols-3 grid grid-cols-1 gap-4 sm:gap-4">
 
-        {category.map((cat)=>{
-                    return <div className="card bg-[#f5ebe0] rounded-lg w-full border transition-shadow shadow-md">
+          {category.map((cat) => {
+            return < div key={cat._id} className="card bg-[#f5ebe0] rounded-lg w-full border transition-shadow shadow-md">
 
-            <div className='content pt-6 py-2 px-2 '>
-              <div className='font-sans font-bold text-[#823922] mb-7 text-xl'>{cat.order}.</div>
-              <div className='text-[#823922] font-sans text-xl font-bold mb-2'>{cat.title}</div>
-              <div className='text-[#57534E] text-justify '>{cat.description}</div>
-              <div className=' w-[100%] h-[1px] bg-[#57534e5b] mt-4'></div>
-              <div className='flex justify-between items-center '>
+              <div className='content pt-6 py-2 px-2 '>
+                <div className='font-sans font-bold text-[#823922] mb-7 text-xl'>{cat.order}.</div>
+                <div className='text-[#823922] font-sans text-xl font-bold mb-2'>{cat.title}</div>
+                <div className='text-[#57534E] text-justify '>{cat.description}</div>
+                <div className=' w-[100%] h-[1px] bg-[#57534e5b] mt-4'></div>
+                <div className='flex justify-between items-center '>
 
-                <div className='mt-4 text-[#823922] cursor-pointer' onClick={() => handlebrowse(cat.slug)}>VIEW RESOURCES</div>
-                <div className='flex items-center pt-4 cursor-pointer' onClick={() => handlebrowse(cat.slug)} ><img src={arrow} alt="" /></div>
+                  <div className='mt-4 text-[#823922] cursor-pointer' onClick={() => handlebrowse(cat.slug)}>VIEW RESOURCES</div>
+                  <div className='flex items-center pt-4 cursor-pointer' onClick={() => handlebrowse(cat.slug)} ><img src={arrow} alt="" /></div>
+
+                </div>
 
               </div>
-
             </div>
-          </div>
-        })}
-          
+          })}
+
 
 
 

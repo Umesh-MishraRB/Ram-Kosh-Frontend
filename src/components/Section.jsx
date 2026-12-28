@@ -22,17 +22,17 @@ const [all_content, setContent] = useState([])
   },[cat_name, media_type])
     
 
-    return (
-        <div>
-            <section className="flex-1 min-w-0">
-                <div className="pt-8 md:p-4 relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full items-stretch">
+    return (    
+        <div className="min-w-0 flex-1">
+            <section className="w-full">
+                <div className="relative grid w-full grid-cols-1 gap-4 p-4 pt-10 sm:grid-cols-2 sm:gap-6 md:pt-4 xl:grid-cols-3">
                     
                     {all_content.length > 0 ? all_content.map((item) => (
-                        <div key={item.id} className="card group flex flex-col h-full bg-[#FFFCF5] rounded-xl border border-[#E5D5B5] shadow-[0_4px_15px_rgba(124,45,18,0.08)] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(124,45,18,0.15)]">
+                        <div key={item._id} className="card group flex flex-col h-full bg-[#FFFCF5] rounded-xl border border-[#E5D5B5] shadow-[0_4px_15px_rgba(124,45,18,0.08)] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(124,45,18,0.15)]">
 
                             {/* Thumbnail */}
                             <div className="w-full p-4 pb-0">
-                                <div className="relative h-[220px] w-full rounded-lg overflow-hidden group/thumb">
+                                <div className="relative aspect-video w-full rounded-lg overflow-hidden group/thumb">
 
                                     <img
                                         src={item.thumbnail|| thumbnail}
@@ -80,7 +80,7 @@ const [all_content, setContent] = useState([])
 
                                 {/* Author and Publication */}
                                 <div className="mt-auto">
-                                    <div className="flex justify-between items-center border-t border-[#E5D5B5] pt-3">
+                                    <div className="flex flex-wrap justify-between items-center gap-2 border-t border-[#E5D5B5] pt-3">
                                         <p className="author text-sm font-semibold text-[#7C2D12]">
                                             {item.author}
                                         </p>
@@ -116,4 +116,3 @@ const [all_content, setContent] = useState([])
 }
 
 export default Section
-    

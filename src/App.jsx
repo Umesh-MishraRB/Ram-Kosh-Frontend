@@ -4,7 +4,7 @@ import Home from "./pages/Home"
 import Category from "./pages/Category"
 import { BrowserRouter, Routes, Route } from "react-router";
 import './App.css'
-
+import Login from './components/Login';
 function App() {
 
 
@@ -17,7 +17,7 @@ function App() {
             <Route path="/home" element={<Home />} />
             {/* <Route path="/category/:cat_name" element={<Category />} /> */}
             <Route path="/category/:cat_name/:media_type" element={<Category />} />
-            
+            <Route path="/Login" element={<Login/>}/>
             
           </Routes>
         </div>

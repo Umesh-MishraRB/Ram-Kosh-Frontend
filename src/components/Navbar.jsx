@@ -1,8 +1,7 @@
-
-import React, { useContext, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { useNavigate, Link, replace } from 'react-router'
 import { AuthContext } from '../contexts/AuthContext'
-
+import { toast } from 'react-toastify'
 const Navbar = () => {
 
     const check = useContext(AuthContext)
@@ -21,7 +20,8 @@ const Navbar = () => {
             )
 
             if (res.ok) {
-               window.location.replace("/")
+               
+                window.location.replace("/")
                 
                 check.setIsAuthenticated(false)
                 setOpen(false)
@@ -33,6 +33,7 @@ const Navbar = () => {
             console.log("Logout error:", error)
         }
     }
+ 
 
     const navItems = [
         {

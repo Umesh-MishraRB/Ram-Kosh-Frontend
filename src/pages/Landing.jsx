@@ -9,21 +9,22 @@ import S from "../assets/shiv-sambhu.png"
 import R from "../assets/ramdarbar.png"
 import K from "../assets/MaaKaali.png"
 import H from "../assets/Hanumanji.png"
+import { ToastContainer, toast } from 'react-toastify'
 
 import Footer from '../components/Footer'
 
 
 const Landing = () => {
-
-
+ 
   const [viewstate, setviewState] = useState(false)
-
+ 
   const handleView = () => {
     setviewState(!viewstate)
   }
 
   return (
     <>
+    
       <Navbar />
       <main className='overflow-x-hidden'>
         <section className='flex flex-col lg:flex-row lg:gap-10' id=''>

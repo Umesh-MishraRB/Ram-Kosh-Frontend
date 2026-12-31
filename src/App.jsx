@@ -1,42 +1,47 @@
 
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Routes, Route } from "react-router";
 import Landing from "./pages/Landing";
 import Home from "./pages/Home";
 import Category from "./pages/Category";
 import Login from "./components/Login";
 import { AuthContext } from "./contexts/AuthContext";
-import { Navigate} from "react-router";
+import { Navigate } from "react-router";
 import Loader from "./components/Loader";
+import { ToastContainer } from "react-toastify";
 function App() {
-    
-    const { isAuthenticated , loading} = useContext(AuthContext);
 
-   if (loading) return <Loader />;
+    const { isAuthenticated, loading } = useContext(AuthContext);
+
+    if (loading) return <Loader />;
 
     return (
-        <div className="bg-[#f5f0eb] min-h-screen w-full">
-            <Routes>
-               
+        <>
+            <div className="bg-[#f5f0eb] min-h-screen w-full">
 
-                <Route
-                    path="/"
-                    element={<Landing />}
-                />
+                <Routes>
 
-                 <Route path="/Login" element={<Login />} />
 
-                <Route
-                    path="/home"
-                    element={isAuthenticated ? <Home /> : <Navigate to="/Login" replace />}
-                />
+                    <Route
+                        path="/"
+                        element={<Landing user="Logged out successfully" />}
+                    />
 
-                <Route
-                    path="/category/:cat_name/:media_type"
-                    element={isAuthenticated ? <Category /> : <Navigate to="/Login" replace />}
-                />
-            </Routes>
-        </div>
+                    <Route path="/Login" element={<Login />} />
+
+                    <Route
+                        path="/home"
+                        element={isAuthenticated ? <Home /> : <Navigate to="/Login" replace />}
+                    />
+
+                    <Route
+                        path="/category/:cat_name/:media_type"
+                        element={isAuthenticated ? <Category /> : <Navigate to="/Login" replace />}
+                    />
+                  
+                </Routes>
+            </div>
+        </>
     );
 }
 

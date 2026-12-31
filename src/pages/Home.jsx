@@ -7,8 +7,8 @@ import Notes from "../assets/notes.svg"
 import Library from "../assets/library.svg"
 import Calendar from "../assets/calendar.svg"
 import Footer from "../components/Footer.jsx"
-// import { ToastContainer, toast } from 'react-toastify';
-// import { AuthContext } from '../contexts/AuthContext.jsx'
+import { ToastContainer, toast } from 'react-toastify';
+import { AuthContext } from '../contexts/AuthContext.jsx'
 import { useNavigate } from 'react-router'
 import { useState } from 'react'
 import { useEffect } from 'react'
@@ -16,11 +16,11 @@ const Home = () => {
   const [category, setCategory] = useState([])
   const navigate = useNavigate()
   const handlebrowse = (cat) => {
-   
+  
     navigate(`/category/${cat}/video`)
   }
-  // const data = useContext(AuthContext)
-
+ 
+  
   useEffect(() => {
     const loadCategory = async () => {
       try {
@@ -32,7 +32,7 @@ const Home = () => {
 
         setCategory(data)
 
-        // toast.success("The Categories are fetched")
+        
 
       } catch (error) {
         console.error("Failed to load categories:", error.message)
@@ -50,7 +50,7 @@ const Home = () => {
       {/* Let's Design the scroll play */}
       <Slider />
       <section>
-           {/* <ToastContainer position="top-right" autoClose={3000} /> */}
+        <ToastContainer position="top-right" autoClose={3000} />
         <div className="category-cards mt-7 mx-4 sm:mx-10 sm:grid sm:grid-cols-3 grid grid-cols-1 gap-4 sm:gap-4">
 
           {category.map((cat) => {

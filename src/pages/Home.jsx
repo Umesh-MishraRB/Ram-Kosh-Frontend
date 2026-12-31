@@ -24,7 +24,7 @@ const Home = () => {
   useEffect(() => {
     const loadCategory = async () => {
       try {
-        const res = await fetch("http://localhost:3000/api/category")
+        const res = await fetch("https://ram-kosh-backend.onrender.com/api/category")
         if (!res.ok) {
           throw new Error(`HTTP error: ${res.status}`)
         }

@@ -12,7 +12,7 @@ const Login = () => {
  
 
   const handleauth = () => {
-    window.location.href = "http://localhost:3000/auth/google";
+    window.location.href = "https://ram-kosh-backend.onrender.com/auth/google";
   };
 
   useEffect(() => {

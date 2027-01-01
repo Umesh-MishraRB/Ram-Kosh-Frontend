@@ -27,7 +27,7 @@ const Landing = () => {
     
       <Navbar />
       <main className='overflow-x-hidden'>
-        <section className='flex flex-col lg:flex-row lg:gap-10' id=''>
+        <section className='flex flex-col lg:flex-row lg:gap-10' id='heritage'>
           {/* The first part of the section containing the content  */}
           <div className="content w-full lg:w-[40%] bg-[#823922] pb-14 lg:pb-0">
             <div className='h-24 sm:h-40 lg:h-80'></div>
@@ -93,7 +93,7 @@ const Landing = () => {
         </section>
 
         {/* Beginning of third section  */}
-        <section className='bg-[#1c1917] bg-[radial-gradient(#ffffff33_1px,#00091d_1px)] bg-[size:20px_20px] flex justify-center items-center px-4'>
+        <section className='bg-[#1c1917] bg-[radial-gradient(#ffffff33_1px,#00091d_1px)] bg-[size:20px_20px] flex justify-center items-center px-4' id='id'>
 
           <div className='py-14 sm:py-20 text-white flex flex-col items-center w-full md:w-3/4 lg:w-1/2 text-center font-sans font-bold'>
             <div className='border-[1px] border-[#D4AF37] py-2 px-6 rounded-full w-fit my-7 text-[12px] text-[#D4AF37]'>VERSE OF THE DAY</div>
@@ -107,7 +107,8 @@ const Landing = () => {
         </section>
 
         {/* beginning of fourth section */}
-        <section className='my-12 sm:my-[80px] mx-4 sm:mx-7 '>
+        <div id='deities'></div>
+        <section className='my-12 sm:my-[80px] mx-4 sm:mx-7 ' id=''>
           <div className='text-[32px] sm:text-[48px] font-sans font-bold mb-4'>
             Our Deities
           </div>

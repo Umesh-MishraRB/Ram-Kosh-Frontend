@@ -13,29 +13,32 @@ import { useNavigate } from 'react-router'
 import { useState } from 'react'
 import { useEffect } from 'react'
 const Home = () => {
+  const [catloader, setcatloader] = useState(true)
   const [category, setCategory] = useState([])
   const navigate = useNavigate()
   const handlebrowse = (cat) => {
-  
+
     navigate(`/category/${cat}/video`)
   }
- 
-  
+
+
   useEffect(() => {
     const loadCategory = async () => {
       try {
-        const res = await fetch("https://ram-kosh-backend.onrender.com/api/category")
+        const res = await fetch("http://localhost:3000/api/category")
         if (!res.ok) {
           throw new Error(`HTTP error: ${res.status}`)
         }
         const data = await res.json()
-
+        setcatloader(false)
         setCategory(data)
 
-        
+
 
       } catch (error) {
         console.error("Failed to load categories:", error.message)
+        toast.error("Categories not fetched")
+        setcatloader(false)
       }
     }
 
@@ -54,22 +57,27 @@ const Home = () => {
         <div className="category-cards mt-7 mx-4 sm:mx-10 sm:grid sm:grid-cols-3 grid grid-cols-1 gap-4 sm:gap-4">
 
           {category.map((cat) => {
-            return < div key={cat._id} className="card bg-[#f5ebe0] rounded-lg w-full border transition-shadow shadow-md">
+            if (catloader) {
+              return <p>Loading...</p>
+            }
+            else {
+              return < div key={cat._id} className="card bg-[#f5ebe0] rounded-lg w-full border transition-shadow shadow-md">
 
-              <div className='content pt-6 py-2 px-2 '>
-                <div className='font-sans font-bold text-[#823922] mb-7 text-xl'>{cat.order}.</div>
-                <div className='text-[#823922] font-sans text-xl font-bold mb-2'>{cat.title}</div>
-                <div className='text-[#57534E] text-justify '>{cat.description}</div>
-                <div className=' w-[100%] h-[1px] bg-[#57534e5b] mt-4'></div>
-                <div className='flex justify-between items-center '>
+                <div className='content pt-6 py-2 px-2 '>
+                  <div className='font-sans font-bold text-[#823922] mb-7 text-xl'>{cat.order}.</div>
+                  <div className='text-[#823922] font-sans text-xl font-bold mb-2'>{cat.title}</div>
+                  <div className='text-[#57534E] text-justify '>{cat.description}</div>
+                  <div className=' w-[100%] h-[1px] bg-[#57534e5b] mt-4'></div>
+                  <div className='flex justify-between items-center '>
 
-                  <div className='mt-4 text-[#823922] cursor-pointer' onClick={() => handlebrowse(cat.slug)}>VIEW RESOURCES</div>
-                  <div className='flex items-center pt-4 cursor-pointer' onClick={() => handlebrowse(cat.slug)} ><img src={arrow} alt="" /></div>
+                    <div className='mt-4 text-[#823922] cursor-pointer' onClick={() => handlebrowse(cat.slug)}>VIEW RESOURCES</div>
+                    <div className='flex items-center pt-4 cursor-pointer' onClick={() => handlebrowse(cat.slug)} ><img src={arrow} alt="" /></div>
+
+                  </div>
 
                 </div>
-
               </div>
-            </div>
+            }
           })}
 
 

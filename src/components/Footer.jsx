@@ -5,7 +5,7 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/umesh-kumar-mishra-b477a2349/"
 const Footer = () => {
   return (
     <div>
-      <div className="line w-full h-3 bg-[#9a3412]"></div>
+      <div className="line w-full h-3 bg-[#9a3412]" id='footer'></div>
       <footer className='bg-[#1c1917] flex flex-col pb-12 md:pb-24'>
         <div className='pt-14 md:pt-20 px-6 md:px-0 flex flex-col md:flex-row gap-10 md:gap-0 md:justify-around'>
 

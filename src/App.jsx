@@ -9,6 +9,7 @@ import { AuthContext } from "./contexts/AuthContext";
 import { Navigate } from "react-router";
 import Loader from "./components/Loader";
 import { ToastContainer } from "react-toastify";
+import NotFound from "./components/NotFound";
 function App() {
 
     const { isAuthenticated, loading } = useContext(AuthContext);
@@ -38,9 +39,14 @@ function App() {
                         path="/category/:cat_name/:media_type"
                         element={isAuthenticated ? <Category /> : <Navigate to="/Login" replace />}
                     />
+                    <Route
+                        path="/*"
+                        element={<NotFound/>}
+                    />
+                    
                   
                 </Routes>
-            </div>
+            </div>  
         </>
     );
 }

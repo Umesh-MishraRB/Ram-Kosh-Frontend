@@ -1,18 +1,30 @@
 import React, { useEffect, useState } from 'react'
 import thumbnail from "../assets/MaaKaali.png"
 import { useParams } from 'react-router'
+import { toast } from 'react-toastify'
 
 
 const Section = () => {
+    const [loader, setloader] = useState(true)
 const {cat_name, media_type} = useParams()
 const [all_content, setContent] = useState([])
   useEffect( ()=>{
 
     const load_content = async ()=>{
+        try{
 
-        const res = await fetch(`/api/category/${cat_name}/${media_type}`)
-        const data = await res.json()
-        setContent(data)
+            const res = await fetch(`/api/category/${cat_name}/${media_type}`)
+            const data = await res.json()
+            setloader(false)
+            setContent(data)
+        }
+        catch(error){
+            toast.error("Content failed to fetch")
+            setloader(false)
+        }
+        finally{
+            setloader(false)
+        }
     }
 
     if(cat_name && media_type){
@@ -25,9 +37,12 @@ const [all_content, setContent] = useState([])
     return (    
         <div className="min-w-0 flex-1">
             <section className="w-full">
+                {loader ? <div className="border-t-[#7C2D12] border-2 w-10 h-10 font-semibold absolute md:left-[800px] md:top-[200px] left-48 top-3 rounded-full animate-spin"></div> :
+
                 <div className="relative grid w-full grid-cols-1 gap-4 p-4 pt-10 sm:grid-cols-2 sm:gap-6 md:pt-4 xl:grid-cols-3">
                     
-                    {all_content.length > 0 ? all_content.map((item) => (
+                    {all_content.length > 0 ? 
+                   all_content.map((item) => (
                         <div key={item._id} className="card group flex flex-col h-full bg-[#FFFCF5] rounded-xl border border-[#E5D5B5] shadow-[0_4px_15px_rgba(124,45,18,0.08)] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(124,45,18,0.15)]">
 
                             {/* Thumbnail */}
@@ -106,10 +121,12 @@ const [all_content, setContent] = useState([])
 
                             </div>
                         </div>
-                    )) : (<p className="text-[#7C2D12] font-semibold">Nothing to display</p>)}
+                    )) : (<p className="text-[#7C2D12] font-semibold absolute p-2">Nothing to display</p>)}
+                 
                     
 
                 </div>
+                }
             </section>
         </div>
     )

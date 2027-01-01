@@ -38,15 +38,15 @@ const Navbar = () => {
     const navItems = [
         {
             name: check.isAuthenticated ? "ABOUT" : "HERITAGE",
-            path: '#'
+            path: check.isAuthenticated ? ("/about") : '#'
         },
         {
             name: check.isAuthenticated ? "HOME" : "DIETIES",
-            path: '#'
+            path: check.isAuthenticated ? ("/home") : '#deities'
         },
         {
             name: 'CONTACTS',
-            path: '#'
+            path: check.isAuthenticated ? ("/contact") : '#footer'
         }
     ]
 
@@ -66,7 +66,7 @@ const Navbar = () => {
             <ul className="hidden md:flex gap-6 lg:gap-10 text-[14px]">
                 {navItems.map(item => (
                     <li key={item.name}>
-                        <Link to={item.path}>{item.name}</Link>
+                        <a href={item.path}>{item.name}</a>
                     </li>
                 ))}
             </ul>
@@ -107,15 +107,15 @@ const Navbar = () => {
                     {navItems.map(item => (
                         <li
                             key={item.name}
-                            className="border-b border-[#7c2d12]/15"
+                            className=" border border-[#7c2d12]/15"
                         >
-                            <Link
-                                to={item.path}
+                            <a
+                                href={item.path}
                                 onClick={() => setOpen(false)}
-                                className="block py-4 text-[#7c2d12] hover:text-[#d4af37] duration-200"
+                                className="block py-4 text-[#7c2d12] hover:text-[#d4af37] duration-200 transition-all "
                             >
                                 {item.name}
-                            </Link>
+                            </a>
                         </li>
                     ))}
                 </ul>

@@ -28,16 +28,16 @@ function App() {
                         element={<Landing user="Logged out successfully" />}
                     />
 
-                    <Route path="/Login" element={<Login />} />
+                    <Route path="/login" element={<Login />} />
 
                     <Route
                         path="/home"
-                        element={isAuthenticated ? <Home /> : <Navigate to="/Login" replace />}
+                        element={isAuthenticated ? <Home /> : <Navigate to="/login" replace />}
                     />
 
                     <Route
                         path="/category/:cat_name/:media_type"
-                        element={isAuthenticated ? <Category /> : <Navigate to="/Login" replace />}
+                        element={isAuthenticated ? <Category /> : <Navigate to="/login" replace />}
                     />
                     <Route
                         path="/*"

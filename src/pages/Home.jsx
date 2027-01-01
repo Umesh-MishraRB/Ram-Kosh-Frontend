@@ -1,3 +1,4 @@
+
 import React, { useContext } from 'react'
 import Navbar from '../components/Navbar'
 import Slider from "../components/Slider"
@@ -12,12 +13,13 @@ import { AuthContext } from '../contexts/AuthContext.jsx'
 import { useNavigate } from 'react-router'
 import { useState } from 'react'
 import { useEffect } from 'react'
+
 const Home = () => {
   const [catloader, setcatloader] = useState(true)
   const [category, setCategory] = useState([])
   const navigate = useNavigate()
   const handlebrowse = (cat) => {
-
+  
     navigate(`/category/${cat}/video`)
   }
 
@@ -25,7 +27,8 @@ const Home = () => {
   useEffect(() => {
     const loadCategory = async () => {
       try {
-        const res = await fetch("http://localhost:3000/api/category")
+       
+        const res = await fetch(`https://ram-kosh-backend.onrender.com/api/category`)
         if (!res.ok) {
           throw new Error(`HTTP error: ${res.status}`)
         }

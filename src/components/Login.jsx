@@ -11,7 +11,7 @@ const Login = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const handleauth = () => {
-    window.location.href = "https://ram-kosh-backend.onrender.com/auth/google";
+    window.location.href = "http://localhost:3000/auth/google";
   };
 
   useEffect(() => {

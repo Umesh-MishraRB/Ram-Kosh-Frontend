@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
     const checkAuth = async () => {
         try {
             const res = await fetch("/api/auth/me", {
-                credentials: "include"
+              
             });
 
             if (!res.ok) {

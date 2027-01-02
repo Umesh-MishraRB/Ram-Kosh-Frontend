@@ -7,7 +7,7 @@ import { AuthContext } from "../contexts/AuthContext.jsx";
 
 const Login = () => {
   const navigate = useNavigate();
-  const {user} = useContext(AuthContext)
+  const {user, checkAuth} = useContext(AuthContext)
   const [searchParams, setSearchParams] = useSearchParams();
  
 

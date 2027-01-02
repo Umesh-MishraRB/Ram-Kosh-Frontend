@@ -7,40 +7,29 @@ import { AuthContext } from "../contexts/AuthContext.jsx";
 
 const Login = () => {
   const navigate = useNavigate();
-  const {user, checkAuth} = useContext(AuthContext)
+  const { user } = useContext(AuthContext);
   const [searchParams, setSearchParams] = useSearchParams();
- 
 
   const handleauth = () => {
     window.location.href = "https://ram-kosh-backend.onrender.com/auth/google";
   };
 
- useEffect(() => {
+  useEffect(() => {
     const status = searchParams.get("login");
 
-    const handleLogin = async () => {
-        if (status === "success") {
-            const loggedInUser = await checkAuth();
-
-            if (loggedInUser) {
-                toast.success(
-                    `${loggedInUser.username} logged in`
-                );
-                navigate("/home", { replace: true });
-            } else {
-                toast.error("Unable to verify login session");
-                navigate("/login", { replace: true });
-            }
-        }
-
-        if (status === "failed") {
-            toast.error("Google login failed");
-            navigate("/login", { replace: true });
-        }
-    };
-
-    if (status) handleLogin();
-}, [searchParams, checkAuth, navigate]);
+    if (status === "success") {
+      toast.success(`${user?.username || "User"} logged in`, {
+        toastId: "login-success",
+      });
+      navigate("/home", { replace: true });
+    } else if (status === "failed") {
+      toast.error("Google login failed. Please try again.", {
+        toastId: "login-failed",
+      });
+      searchParams.delete("login");
+      setSearchParams(searchParams, { replace: true });
+    }
+  }, [searchParams, setSearchParams, navigate, user]);
 
   return (
     <div className="absolute top-0 min-h-screen w-full bg-[#f5f0eb] bg-[radial-gradient(#7c2d1220_1px,transparent_1px)] bg-[size:20px_20px]">

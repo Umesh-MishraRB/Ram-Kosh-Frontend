@@ -15,24 +15,32 @@ const Login = () => {
     window.location.href = "https://ram-kosh-backend.onrender.com/auth/google";
   };
 
-  useEffect(() => {
+ useEffect(() => {
     const status = searchParams.get("login");
 
-    if (status === "success") {
-      toast.success(`${user.username} logged in`, {
-        toastId: "login-success", 
-      });
+    const handleLogin = async () => {
+        if (status === "success") {
+            const loggedInUser = await checkAuth();
 
-      navigate("/home", { replace: true });
-    } else if (status === "failed") {
-      toast.error("Google login failed. Please try again.", {
-        toastId: "login-failed",
-      });
+            if (loggedInUser) {
+                toast.success(
+                    `${loggedInUser.username} logged in`
+                );
+                navigate("/home", { replace: true });
+            } else {
+                toast.error("Unable to verify login session");
+                navigate("/login", { replace: true });
+            }
+        }
 
-      searchParams.delete("login");
-      setSearchParams(searchParams, { replace: true });
-    }
-  }, [searchParams, setSearchParams, navigate]);
+        if (status === "failed") {
+            toast.error("Google login failed");
+            navigate("/login", { replace: true });
+        }
+    };
+
+    if (status) handleLogin();
+}, [searchParams, checkAuth, navigate]);
 
   return (
     <div className="absolute top-0 min-h-screen w-full bg-[#f5f0eb] bg-[radial-gradient(#7c2d1220_1px,transparent_1px)] bg-[size:20px_20px]">

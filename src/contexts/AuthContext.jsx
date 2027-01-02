@@ -1,5 +1,5 @@
+
 import { createContext, useEffect, useState } from "react";
-// import axios from "axios";
 
 export const AuthContext = createContext();
 
@@ -10,27 +10,39 @@ export const AuthProvider = ({ children }) => {
 
     const checkAuth = async () => {
         try {
-            const res = await fetch(
-                "/api/auth/me"
-                 
-            );
-            const data = await res.json()
-            // console.log(data.authenticated)
-            setIsAuthenticated(data.authenticated);
-            setUser(data.user);
+            const res = await fetch("/api/auth/me", {
+                credentials: "include"
+            });
+
+            if (!res.ok) {
+                throw new Error("Authentication check failed");
+            }
+
+            const data = await res.json();
+
+            console.log("Auth response:", data);
+
+            if (data.authenticated && data.user) {
+                setIsAuthenticated(true);
+                setUser(data.user);
+            } else {
+                setIsAuthenticated(false);
+                setUser(null);
+            }
 
         } catch (error) {
+            console.error("Auth error:", error);
             setIsAuthenticated(false);
             setUser(null);
-        } finally {
 
+        } finally {
             setLoading(false);
         }
     };
 
     useEffect(() => {
         checkAuth();
-    }, []); 
+    }, []);
 
     return (
         <AuthContext.Provider
